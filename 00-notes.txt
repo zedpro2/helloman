@@ -1,0 +1,142 @@
+psql -U hellouser -d hellodb -h localhost
+
+./mvnw clean install
+
+
+
+curl http://localhost:8080/hello
+
+curl -v -u mario:mariopassword http://localhost:8080/hello
+curl -v -u geppe:passwd http://localhost:8080/hello
+
+-----------------------------------
+
+curl -v -c cookies.txt -X POST http://localhost:8080/auth/login \
+     -H "Content-Type: application/json" \
+     -d '{"username": "geppe", "password": "passwd"}'
+
+
+ curl -v -X GET http://localhost:8080/hello \
+      -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJnZXBwZSIsInJvbGVzIjoiUk9MRV9ST0xFX1VTRVIiLCJpYXQiOjE3Njk1MjQxMjYsImV4cCI6MTc2OTUyNTAyNn0.e9L2Fx-EN4RXVuumfDN13509nSIIpKCVbsVoq-eq3RY"
+
+
+curl -v -b cookies.txt -X POST http://localhost:8080/auth/refresh
+
+ curl -v -X GET http://localhost:8080/hello \
+      -H "Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJnZXBwZSIsImlhdCI6MTc2ODg0Njk1NywiZXhwIjoxNzY4ODQ3ODU3fQ.SqqIZHLoalADdCHX92LKaQdhnlxM9fEJKoCXeFHuYhnFqO91DaFTFJ6f7ambjKGN"
+
+
+--- Animals --------------------------------
+
+TOKEN=$(curl -s -X POST http://localhost:8080/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username": "geppe", "password": "passwd"}' \
+  | grep -o '"accessToken":"[^"]*' | grep -o '[^"]*$')
+
+# Verifica che il token sia stato catturato
+echo "Token: $TOKEN"
+
+//
+// Insert new
+//
+curl -X POST http://localhost:8080/api/v1/animali \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tipo": "Tigre",
+    "eta": 5,
+    "peso": 120.5
+  }'
+
+
+//
+// Read all
+//
+curl -X GET http://localhost:8080/api/v1/animali \
+  -H "Authorization: Bearer $TOKEN" | jq
+
+//
+// Read one
+//
+curl -X GET http://localhost:8080/api/v1/animali/1 \
+  -H "Authorization: Bearer $TOKEN"
+
+//
+// Update
+//
+curl -X PUT http://localhost:8080/api/v1/animali/1 \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tipo": "Tigre Siberiana",
+    "eta": 6,
+    "peso": 130.0
+  }'
+
+//
+// Patch
+//
+curl -X PATCH http://localhost:8080/api/v1/animali/1 \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "eta": 8
+  }'
+
+
+//
+// Delete
+//
+curl -X DELETE http://localhost:8080/api/v1/animali/1 \
+  -H "Authorization: Bearer $TOKEN"
+
+
+
+
+
+
+
+//
+// Insert new
+//
+curl -X POST http://localhost:8080/api/v1/auto \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "marca": "Fiat",
+    "modello": "Panda",
+    "kilometri": 5000
+  }'
+
+
+//
+// Read all
+//
+curl -X GET http://localhost:8080/api/v1/auto \
+  -H "Authorization: Bearer $TOKEN" | jq
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
