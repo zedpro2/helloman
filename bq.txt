@@ -1,0 +1,12 @@
+essendo su gke non deve gestire il file json di chiavi di servizio
+
+- Workload Identity => lega il ServiceAccount di Kubernetes a un ServiceAccount di Google Cloud (IAM)
+- La libreria client di Google (spring-cloud-gcp-starter-bigquery o la libreria nativa) rileverà automaticamente le credenziali
+
+spring-cloud-gcp-starter-bigquery
+meglio della nativa
+google-cloud-bigquery
+
+
+
+
